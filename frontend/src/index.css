@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box !important;
+  outline: none;
+}
+
+body {
+  background-color: aliceblue;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+
+  input:focus,
+  input:active,
+  textarea:focus,
+  textarea:active,
+  select:focus,
+  select:active {
+    /* @apply border-[#155dfc] border focus:ring-2 focus:ring-[#155dfc]; */
+  }
+
+}
+
+.comment-html-content ul,
+.comment-html-content ol {
+  padding-left: 1.5rem !important;
+  /* adjust indentation */
+  margin-bottom: 0.5rem !important;
+}
+
+.comment-html-content ul {
+  list-style-type: disc !important;
+}
+
+.comment-html-content ol {
+  list-style-type: decimal !important;
+}
+
+.comment-html-content li {
+  margin-bottom: 0.25rem !important;
+}
+
+.custom-quill .ql-editor {
+  font-size: 16px;
+}
+
+.ql-size-small {
+  font-size: 12px;
+}
+
+.ql-size-large {
+  font-size: 25px;
+}
+
+.ql-size-huge {
+  font-size: 32px;
+}
+
+
+
+/* Animation for Forward task (Supervision) */
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.2s ease-out;
+}
+
+.comment-html-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+
+.comment-html-content td {
+  border: 1px solid #ccc;
+  padding: 8px;
+}
+
+
+.tox-statusbar__path,
+.tox-promotion,
+.tox-statusbar {
+  display: none !important;
+}
+
+/* ReactQuill Editor Styling */
+.custom-quill .ql-toolbar {
+  border: none !important;
+  padding: 0 0 0.5rem 0;
+  font-family: 'Inter', sans-serif;
+}
+
+.custom-quill .ql-container {
+  border: none !important;
+}
+
+.custom-quill .ql-editor {
+  min-height: 120px;
+  padding: 0.75rem 0.5rem;
+  font-size: 1rem;
+  color: #1f2937;
+  /* gray-800 */
+  font-family: 'Inter', sans-serif;
+}
+
+.custom-quill .ql-editor::before {
+  color: #9ca3af;
+  /* Tailwind's gray-400 */
+  font-style: normal;
+  /* optional: override italic */
+}
+
+@layer utilities {
+  .animate-fadeIn {
+    animation: fadeIn 0.3s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
